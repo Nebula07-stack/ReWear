@@ -13,5 +13,5 @@ plt . plot (x, y, label = "h="+str(h))
 plt . xlabel ('x - axis ') # naming the x axis
 plt . ylabel ('y - axis ') # naming the y axis
 plt . title ('y vs x') # giving a title to the graph
-plt . legend () # show a legend on the plot
+plt . legend () # show a legend on t
 plt . show () # function to show the plot
