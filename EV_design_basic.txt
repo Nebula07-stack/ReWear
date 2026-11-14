@@ -1,0 +1,15 @@
+grip circle:
+
+	Forward
+
+	(Origin)	Sideways
+
+	Braking
+
+inside the grip circle, the tyre can accept the request from the sideways and braking force
+on the grip circle, the tyre can just nice handle from the sideways and braking force
+outside the grip circle, the tyre cannot handle the request from the sideways and braking force, thus losing control
+
+more normal load on tyre, more the lateral force at the same slip angle ( increasing in a decreasing manner)
+
+

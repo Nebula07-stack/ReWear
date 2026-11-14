@@ -1,45 +1,39 @@
 import streamlit as st 
-
-## The logic for the calculation is stored in functions in mylibrary.py 
 import mylibrary
-
-## User Interface ---------------------------------------------------------------------
-## This file shows you streamlit code for two parts.
-## Data Entry - how to make widgets to get the user inputs. 
-## Calculation - how to get the result from the user inputs. 
-## ------------------------------------------------------------------------------------
-
-
-## Data Entry -------------------------------------------------------------------------
-## Shows you the code to 
-## 1) write a text on the screen
-## 2) obtain a number input from the user using a box
-## 3) obtain a number input from the user using a slider
-## 4) allow user to select one out of several choices using a radio button
-## The key attribute enables you to retrieve the data entered for that widget from st.session_state 
-## ------------------------------------------------------------------------------------
-
+import pandas as pd
 
 st.write("Greatest Roller-skate Tickets")
-st.number_input("Number of adults", min_value=0, max_value=20, step=1, key="adults")
-st.number_input("Number of children", min_value=0, max_value=10, step=1, key="children")
-st.slider("How many pairs of shoes do you want to rent?", min_value=0, max_value=30, step=1, key="rental")
 
-## Code is written here to show you how a radio button works
-ticket_type = st.radio( 
-    label = "Type of Ticket",
-    options = ["Peak", "Off-Peak"]
+st.subheader("Enter your details to confirm")
+name = st.text_input("Full Name")
+email = st.text_input("Email Address")
+notes = st.text_area("Additional Notes (Optional)")
+
+st.subheader("Ticket Section")
+st.number_input("Number of :rainbow[adults]", min_value=0, max_value=20, step=1, key="adults")
+st.number_input("Number of :rainbow[children]", min_value=0, max_value=10, step=1, key="children")
+st.slider("How many pairs of :rainbow[shoes] do you want to rent?", min_value=0, max_value=30, step=1, key="rental")
+
+st.subheader("Hours")
+hours = st.radio( 
+    label = "Hours Range (per entry)",
+    options = [":red[8:00 ~ 17:00]", ":blue[17:00 ~ 1:00]"]
 )
-st.write("Ticket Type Selected: ", ticket_type)
+st.write("Hours Selected: ", hours)
 
+st.subheader("Days")
+days = st.radio( 
+    label = "Days (per entry)",
+    options = [":red[Monday]", 
+                ":orange[Tuesday]", 
+                ':yellow[Wednesday]', 
+                ':green[Thursday]',
+                ':blue[Friday]',
+                'Saturday',
+                'Sunday']
+)
+st.write("Day Selected: ", days)
 
-## Calculation -------------------------------------------------------------------------
-## Shows you the code to 
-## 1) declare a button and detect if it is clicked through the if-statement 
-## 2) obtain the user's inputs from the respective widgets using st.session_state 
-## 3) call the functions in mylibrary.py to get the result
-## 4) display the outcome in a streamlit table using a python dictionary 
-## ------------------------------------------------------------------------------------ 
 if st.button('Get Total'):
     st.write('Calculating Your Total ...')
 
@@ -47,18 +41,32 @@ if st.button('Get Total'):
     children = st.session_state.children 
     rental = st.session_state.rental 
 
-    adults_price, children_price = mylibrary.calculate_total(adults,children,ticket_type)
+    adults_price, children_price = mylibrary.calculate_total(adults, children, hours, days)
     shoes_cost = mylibrary.shoe_guides(st.session_state.rental)
 
     total_price = adults_price + children_price + shoes_cost
 
-    data = {"Total Price for Adults": adults_price,
-            "Total Price for Children": children_price, 
-            "ticket_type": ticket_type,
-            "shoes_rental cost": shoes_cost,
-            "Total you have to pay": total_price
-            }
+    st.subheader("Customer Details")
+    df_customer = {
+        "Name": name,
+        "Email": email,
+        "Notes": notes if notes else 'None'
+    }
 
-    st.table(data)
+    st.table(df_customer)
+
+    st.subheader('Order & Price Summary')
+    df_booking = {
+        "Total Price for Adults": adults_price,
+        "Children Price": children_price,
+        "Hours Selected": hours,
+        "Day Selected": days,
+        "Shoes Rental Cost": shoes_cost,
+        "Total to Pay": total_price
+    }
+
+    st.table(df_booking)
+
+    st.write('Calculation Completed. Hope you have a great day!')
 else:
     st.write('Please Key In The Quantity')
