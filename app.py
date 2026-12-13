@@ -1,8 +1,7 @@
 import streamlit as st 
 import mylibrary
-import pandas as pd
 
-st.write("Greatest Roller-skate Tickets")
+st.write("Jialin's Wonderland Roller-skate Tickets")
 
 st.subheader("Enter your details to confirm")
 name = st.text_input("Full Name")

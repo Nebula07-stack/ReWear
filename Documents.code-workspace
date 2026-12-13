@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "First",
+			"path": "PlatformIO/Projects/First"
+		}
+	],
+	"settings": {}
+}

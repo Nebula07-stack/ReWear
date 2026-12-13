@@ -29,7 +29,7 @@
       <Length>0</Length>
       <RemovedPercentage>0</RemovedPercentage>
       <RecoveryRatio>100</RecoveryRatio>
-      <Quantity>2</Quantity>
+      <Quantity>1</Quantity>
       <RecycledPercentage>0</RecycledPercentage>
     </Component>
     <Component>
@@ -40,11 +40,11 @@
       <SecondaryProcessName />
       <GradeName>Virgin</GradeName>
       <EolName>Recycle</EolName>
-      <Mass>0.014</Mass>
+      <Mass>0.007</Mass>
       <Length>0</Length>
       <RemovedPercentage>0</RemovedPercentage>
       <RecoveryRatio>100</RecoveryRatio>
-      <Quantity>31</Quantity>
+      <Quantity>1</Quantity>
       <RecycledPercentage>0</RecycledPercentage>
     </Component>
   </Components>
@@ -61,7 +61,7 @@
   <CustomSecondaryProcesses />
   <CustomFinishingProcesses />
   <DbName>Level 2 Sustainability</DbName>
-  <Name>Product</Name>
+  <Name>Original_Product</Name>
   <IncludeCostAnalysis>false</IncludeCostAnalysis>
   <Width>0</Width>
   <Height>0</Height>
