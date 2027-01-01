@@ -1,0 +1,157 @@
+{
+  "listings": [
+    {
+      "id": "1",
+      "title": "Classic White Crewneck T-Shirt",
+      "brand": "PureCotton",
+      "size": "M",
+      "color": "White",
+      "cond": "Brand New",
+      "price": 18,
+      "time": 1798807701443,
+      "rel": 98,
+      "sold": false,
+      "seller": "minimal@rewear.com",
+      "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+    },
+    {
+      "id": "2",
+      "title": "Black Graphic Streetwear Tee",
+      "brand": "MetroWear",
+      "size": "L",
+      "color": "Black",
+      "cond": "Like New",
+      "price": 22,
+      "time": 1798793301443,
+      "rel": 95,
+      "sold": false,
+      "seller": "vintage@rewear.com",
+      "img": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500"
+    },
+    {
+      "id": "3",
+      "title": "Vintage Indigo Denim Jacket",
+      "brand": "EcoDenim Co.",
+      "size": "L",
+      "color": "Indigo Blue",
+      "cond": "Vintage Good",
+      "price": 45,
+      "time": 1798771701443,
+      "rel": 94,
+      "sold": false,
+      "seller": "vintage@rewear.com",
+      "img": "https://images.unsplash.com/photo-1601333144130-8cbb312386b6?w=500"
+    },
+    {
+      "id": "4",
+      "title": "Crimson Merino Wool Sweater",
+      "brand": "NordicKnit",
+      "size": "M",
+      "color": "Crimson Red",
+      "cond": "Like New",
+      "price": 38,
+      "time": 1798742901443,
+      "rel": 92,
+      "sold": false,
+      "seller": "minimal@rewear.com",
+      "img": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500"
+    },
+    {
+      "id": "5",
+      "title": "Heavyweight Fleece Pullover Hoodie",
+      "brand": "CozyLoom",
+      "size": "XL",
+      "color": "Charcoal Grey",
+      "cond": "Like New",
+      "price": 34,
+      "time": 1798714101443,
+      "rel": 90,
+      "sold": false,
+      "seller": "stylist@rewear.com",
+      "img": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"
+    },
+    {
+      "id": "6",
+      "title": "Oxford Button-Down Dress Shirt",
+      "brand": "HeritageTailor",
+      "size": "M",
+      "color": "Sky Blue",
+      "cond": "Brand New",
+      "price": 29,
+      "time": 1798685301443,
+      "rel": 89,
+      "sold": false,
+      "seller": "minimal@rewear.com",
+      "img": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"
+    },
+    {
+      "id": "7",
+      "title": "Tailored Linen Casual Blazer",
+      "brand": "UrbanThread",
+      "size": "S",
+      "color": "Beige Sand",
+      "cond": "Like New",
+      "price": 65,
+      "time": 1798642101443,
+      "rel": 87,
+      "sold": false,
+      "seller": "stylist@rewear.com",
+      "img": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"
+    },
+    {
+      "id": "8",
+      "title": "Classic White Casual Dress Shirt",
+      "brand": "MotoCraft",
+      "size": "L",
+      "color": "Crisp White",
+      "cond": "Vintage Good",
+      "price": 35,
+      "time": 1798598901443,
+      "rel": 86,
+      "sold": false,
+      "seller": "vintage@rewear.com",
+      "img": "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500"
+    },
+    {
+      "id": "9",
+      "title": "Pastel Knit Winter Cardigan",
+      "brand": "SoftWeave",
+      "size": "S",
+      "color": "Cream White",
+      "cond": "Like New",
+      "price": 32,
+      "time": 1798555701443,
+      "rel": 84,
+      "sold": false,
+      "seller": "stylist@rewear.com",
+      "img": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500"
+    }
+  ],
+  "usersDB": {
+    "guest@rewear.com": {
+      "email": "guest@rewear.com",
+      "favourites": [],
+      "postings": [],
+      "orders": []
+    },
+    "vintage@rewear.com": {
+      "email": "vintage@rewear.com",
+      "favourites": [
+        "2",
+        "1"
+      ],
+      "postings": [
+        "1"
+      ],
+      "orders": []
+    },
+    "fuhon07@gmail.com": {
+      "email": "fuhon07@gmail.com",
+      "favourites": [
+        "2"
+      ],
+      "postings": [],
+      "orders": []
+    }
+  }
+}

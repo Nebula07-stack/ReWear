@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4f46e5">
-  <!-- [GUARANTEED ICON] Embedded Data-URI Favicon & App Icon (Always loads!) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%234f46e5'/%3E%3Cpath d='M60 32c-5 0-9 4-9 9h6c0-1.7 1.3-3 3-3s3 1.3 3 3c0 2-1.5 3-4 4.5L22 68c-3 1.8-4 5.5-2 8.5 1.2 1.8 3.2 2.5 5.2 2.5h69.6c2 0 4-.7 5.2-2.5 2-3 1-6.7-2-8.5L63 47.5V45c4-1.5 6-5 6-9 0-5-4-9-9-9zm0 23.5L88 72H32l28-16.5z' fill='%23ffffff'/%3E%3Ccircle cx='92' cy='28' r='9' fill='%23fbbf24'/%3E%3C/svg%3E">
   <link rel="manifest" href="/manifest.json">
   <title>ReWear AI - Clothsy AI Second-Hand Marketplace</title>
@@ -15,14 +14,16 @@
   <!-- DEMO VIDEO CAPTION BANNER -->
   <div id="demoBanner" class="hidden bg-amber-400 text-slate-900 text-center py-2 px-4 font-extrabold text-sm sticky top-0 z-50 shadow"></div>
 
-  <!-- 1. TOP NAVBAR: Inline SVG App Logo, Email Login, Guest Login, MP4 Recorder & PC Menu -->
+  <!-- 1. TOP NAVBAR: Email Login + Forgot Password + Guest Login + App Logo -->
   <header class="bg-indigo-600 text-white px-4 py-3 sticky top-0 z-30 shadow">
     <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center gap-2 flex-wrap">
-        <div id="loginBox" class="flex gap-1 bg-indigo-700 p-1 rounded-lg">
-          <input id="emailIn" type="email" placeholder="Email..." class="text-xs text-black px-2 py-1 rounded w-32">
-          <input id="passIn" type="password" placeholder="Pass" class="text-xs text-black px-2 py-1 rounded w-16">
+        <div id="loginBox" class="flex items-center gap-1 bg-indigo-700 p-1 rounded-lg">
+          <input id="emailIn" type="email" placeholder="Email" class="text-xs text-black px-2 py-1 rounded w-28 sm:w-32">
+          <input id="passIn" type="password" placeholder="Password" class="text-xs text-black px-2 py-1 rounded w-16">
           <button onclick="login()" class="bg-white text-indigo-700 text-xs font-bold px-2 py-1 rounded">Login</button>
+          <!-- [NEW] Forgot Password Button -->
+          <button onclick="openForgotModal()" class="text-[11px] text-amber-300 hover:underline font-bold px-1">Forgot?</button>
           <button onclick="login('guest@rewear.com')" class="bg-amber-400 text-black text-xs font-bold px-2 py-1 rounded">Guest</button>
         </div>
         <div id="userBox" class="hidden flex items-center gap-2 bg-indigo-800 px-3 py-1 rounded-lg text-xs">
@@ -30,7 +31,7 @@
           <button onclick="logout()" class="text-rose-300 font-bold ml-1">Logout</button>
         </div>
 
-        <!-- [GUARANTEED LOGO] Inline SVG App Logo Badge + Brand Title -->
+        <!-- Inline SVG App Logo Badge + Brand Title -->
         <div class="flex items-center gap-2 pl-2 border-l border-indigo-400">
           <svg class="w-8 h-8 rounded-lg shadow bg-white p-0.5 shrink-0" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
             <rect width="120" height="120" rx="26" fill="#4f46e5"/>
@@ -62,6 +63,12 @@
 
   <!-- 3. MAIN SCREENS -->
   <main class="max-w-6xl mx-auto p-4">
+    <!-- [NEW] Wrong Password / Re-Login Alert Banner -->
+    <div id="authAlert" class="hidden mb-4 p-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs font-bold flex justify-between items-center">
+      <span id="authAlertText"></span>
+      <button onclick="openForgotModal()" class="bg-red-700 text-white px-2.5 py-1 rounded-lg">Reset Password</button>
+    </div>
+
     <!-- 3A. Shop & Sort Section -->
     <div id="shopSec">
       <div class="bg-white p-3 rounded-xl border mb-4 flex flex-wrap gap-2">
@@ -89,7 +96,7 @@
       </div>
       <div class="grid grid-cols-2 gap-2">
         <select id="fCond" class="border p-2 rounded text-sm"><option>Like New</option><option>Vintage Good</option><option>Brand New</option></select>
-        <input id="fPrice" type="number" placeholder="Price ($) *" class="border p-2 rounded text-sm">
+        <input id="fPrice" type="number" placeholder="Price (SGD $) *" class="border p-2 rounded text-sm">
       </div>
       <input type="file" accept="image/*" onchange="readPhoto(event, img => sellerImg = img)" class="text-xs w-full border p-2 rounded">
       <button onclick="publish()" class="w-full bg-indigo-600 text-white py-2 rounded-xl font-bold text-sm">Publish Listing</button>

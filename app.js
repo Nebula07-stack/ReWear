@@ -1,21 +1,87 @@
 let items = [], userEmail = "", userData = { favourites: [], postings: [], orders: [] }, sellerImg = "", cur = null, camStream = null, lastUploadedUrl = "";
 const $ = id => document.getElementById(id);
 
-// 1. LOGIN (EMAIL OR GUEST) & NAVIGATION
+// 1. LOGIN (WITH PASSWORD CHECK & RE-LOGIN ON WRONG PASSWORD) & FORGOT PASSWORD
 async function login(guestEmail) {
   const email = guestEmail || $("emailIn").value.trim().toLowerCase();
-  if (!guestEmail && (!email.includes("@") || !$("passIn").value)) return alert("Enter email & password (or click Guest)");
-  userData = await (await fetch("/api/user?email=" + encodeURIComponent(email))).json();
+  const pass = guestEmail ? "guest" : $("passIn").value.trim();
+
+  if (!guestEmail && (!email.includes("@") || !pass)) {
+    return alert("Please enter both your email and password (or click Guest).");
+  }
+
+  const res = await fetch("/api/login", {
+    method: "POST",
+    body: JSON.stringify({ email, pass })
+  });
+  const data = await res.json();
+
+  if (!res.ok) {
+    $("passIn").value = "";
+    $("passIn").focus();
+    $("authAlertText").textContent = data.error;
+    $("authAlert").classList.remove("hidden");
+    return;
+  }
+
+  $("authAlert").classList.add("hidden");
+  userData = data;
   userEmail = email;
-  $("loginBox").classList.add("hidden"); $("userBox").classList.remove("hidden");
+  $("loginBox").classList.add("hidden");
+  $("userBox").classList.remove("hidden");
   $("userEmail").textContent = email === "guest@rewear.com" ? "Guest" : email;
   render();
 }
-function logout() { userEmail = ""; userData = { favourites: [], postings: [], orders: [] }; $("userBox").classList.add("hidden"); $("loginBox").classList.remove("hidden"); render(); }
+
+function openForgotModal() {
+  const prefill = $("emailIn").value.trim();
+  showM("🔑 Forgot Password / Reset Password", `
+    <p class="text-slate-600">Enter your account email and choose a new password to re-login:</p>
+    <div id="resetMsg" class="hidden p-2 rounded font-bold"></div>
+    <input id="resetEmail" type="email" value="${prefill}" placeholder="Your Account Email *" class="w-full border p-2 rounded">
+    <input id="resetPass" type="password" placeholder="Enter New Password *" class="w-full border p-2 rounded">
+    <button onclick="submitPasswordReset()" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-bold">Reset Password & Re-Login</button>
+  `);
+}
+
+async function submitPasswordReset() {
+  const email = $("resetEmail").value.trim().toLowerCase();
+  const newPass = $("resetPass").value.trim();
+  if (!email.includes("@") || !newPass) return alert("Please enter your email and a new password.");
+
+  const res = await fetch("/api/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ email, newPass })
+  });
+  const data = await res.json();
+  const msg = $("resetMsg");
+  msg.classList.remove("hidden");
+
+  if (!res.ok) {
+    msg.className = "p-2 rounded bg-red-100 text-red-800";
+    msg.textContent = data.error;
+  } else {
+    $("authAlert").classList.add("hidden");
+    $("emailIn").value = email;
+    $("passIn").value = "";
+    closeM();
+    alert(data.message);
+    $("passIn").focus();
+  }
+}
+
+function logout() {
+  userEmail = "";
+  userData = { favourites: [], postings: [], orders: [] };
+  $("passIn").value = "";
+  $("userBox").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  render();
+}
 function tab(t) { $("shopSec").classList.toggle("hidden", t !== "shop"); $("sellSec").classList.toggle("hidden", t !== "sell"); $("accSec").classList.toggle("hidden", t !== "account"); if (t === "account") renderAccount(); }
 function readPhoto(e, cb) { const r = new FileReader(); r.onload = ev => cb(ev.target.result); if (e.target.files[0]) r.readAsDataURL(e.target.files[0]); }
 
-// 2. LOAD, SORT & RENDER CLOTHES CARDS
+// 2. LOAD, SORT & RENDER CLOTHES CARDS (WITH "SGD $" CURRENCY UNIT)
 async function load() {
   items = await (await fetch("/api/listings")).json();
   if (userEmail) userData = await (await fetch("/api/user?email=" + encodeURIComponent(userEmail))).json();
@@ -34,14 +100,18 @@ function cardHTML(i) {
         <span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded">${i.cond || "Like New"}</span>
         <button onclick="toggleLove('${i.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white shadow text-lg ${loved ? "text-rose-600" : "text-slate-300"}">♥</button>
       </div>
-      <div class="p-3.5"><div class="flex justify-between"><b class="text-xs text-indigo-600 uppercase">${i.brand}</b><b>$${i.price}</b></div>
-        <h3 class="font-bold">${i.title}</h3><p class="text-[11px] text-slate-400">Size: <b>${i.size}</b> | Color: <b>${i.color}</b> | By: ${i.seller}</p>
+      <div class="p-3.5">
+        <div class="flex justify-between items-center">
+          <b class="text-xs text-indigo-600 uppercase">${i.brand}</b>
+          <b class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">SGD $${i.price}</b>
+        </div>
+        <h3 class="font-bold mt-1">${i.title}</h3><p class="text-[11px] text-slate-400">Size: <b>${i.size}</b> | Color: <b>${i.color}</b> | By: ${i.seller}</p>
       </div>
     </div>
     <div class="p-3.5 pt-0 space-y-1.5">
       <button onclick="openTry('${i.id}')" class="w-full bg-indigo-600 text-white py-1.5 rounded-xl font-bold text-xs">✨ Clothsy AI Try-On</button>
       <div class="grid grid-cols-2 gap-1.5">
-        <button onclick="openBuy('${i.id}')" ${i.sold ? "disabled" : ""} class="${i.sold ? "bg-slate-300" : "bg-emerald-600"} text-white py-1.5 rounded-xl font-bold text-xs">${i.sold ? "SOLD" : "🛒 Buy"}</button>
+        <button onclick="openBuy('${i.id}')" ${i.sold ? "disabled" : ""} class="${i.sold ? "bg-slate-300" : "bg-emerald-600"} text-white py-1.5 rounded-xl font-bold text-xs">${i.sold ? "SOLD" : "🛒 Buy (SGD $" + i.price + ")"}</button>
         <button onclick="openChat('${i.id}')" class="bg-slate-800 text-white py-1.5 rounded-xl font-bold text-xs">💬 Chat</button>
       </div>
     </div>
@@ -70,7 +140,7 @@ async function publish() {
   else { $("err").classList.add("hidden"); await load(); tab("account"); }
 }
 
-// 4. PURE CLOTHSY AI VIRTUAL TRY-ON (NO Y/FIT SLIDERS, NO FAKE STICKER OVERLAY)
+// 4. PURE CLOTHSY AI VIRTUAL TRY-ON
 function showM(title, html) { $("mTitle").textContent = title; $("mBody").innerHTML = html; $("modalBg").classList.remove("hidden"); }
 function closeM() { $("modalBg").classList.add("hidden"); if (camStream) camStream.getTracks().forEach(t => t.stop()); }
 
@@ -145,17 +215,17 @@ function checkBG(url) {
   img.src = url;
 }
 
-// 5. BUY (SAVES TO ORDERS) & CHAT MODALS
+// 5. BUY (WITH SGD $) & CHAT MODALS
 function openBuy(id) {
   cur = items.find(x => x.id === id);
-  showM("Buy: " + cur.title, `<p>Total: <b>$${cur.price}</b> (${cur.brand} • ${cur.size})</p><input id="addr" placeholder="Shipping Address *" class="w-full border p-2 rounded"><button onclick="confirmBuy()" class="w-full bg-emerald-600 text-white py-2 rounded-lg font-bold">Confirm & Pay</button>`);
+  showM("Buy: " + cur.title, `<p>Total Amount: <b class="text-emerald-700">SGD $${cur.price}</b> (${cur.brand} • Size ${cur.size})</p><input id="addr" placeholder="Singapore Shipping Address *" class="w-full border p-2 rounded"><button onclick="confirmBuy()" class="w-full bg-emerald-600 text-white py-2 rounded-lg font-bold">Confirm & Pay SGD $${cur.price}</button>`);
 }
 async function confirmBuy() {
   if (!$("addr").value) return alert("Enter shipping address");
   await fetch("/api/buy", { method: "POST", body: JSON.stringify({ email: userEmail || "guest@rewear.com", itemId: cur.id }) });
   closeM(); await load(); alert("Order Confirmed! Saved to My Account -> Purchased Orders.");
 }
-function openChat(id) { cur = items.find(x => x.id === id); showM("Chat with " + cur.seller, `<div id="chatLog" class="h-32 overflow-y-auto bg-slate-50 p-2 rounded border space-y-1"><div><b>Seller:</b> Ask me anything about this ${cur.brand}!</div></div><div class="flex gap-1"><input id="cIn" placeholder="Message..." class="flex-1 border p-1.5 rounded"><button onclick="sendMsg()" class="bg-indigo-600 text-white px-3 rounded font-bold">Send</button></div>`); }
+function openChat(id) { cur = items.find(x => x.id === id); showM("Chat with " + cur.seller, `<div id="chatLog" class="h-32 overflow-y-auto bg-slate-50 p-2 rounded border space-y-1"><div><b>Seller:</b> Ask me anything about this ${cur.brand} (SGD $${cur.price})!</div></div><div class="flex gap-1"><input id="cIn" placeholder="Message..." class="flex-1 border p-1.5 rounded"><button onclick="sendMsg()" class="bg-indigo-600 text-white px-3 rounded font-bold">Send</button></div>`); }
 function sendMsg() { const v = $("cIn").value; if (!v) return; $("chatLog").innerHTML += `<div class="text-right text-indigo-700"><b>You:</b> ${v}</div>`; $("cIn").value = ""; setTimeout(() => $("chatLog").innerHTML += `<div><b>Seller:</b> Available! Try it with Clothsy AI.</div>`, 500); }
 
 // 6. MP4 VIDEO RECORDER & AUTO-DEMO TOUR
@@ -182,11 +252,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function runAutoDemoTour() {
   const b = $("demoBanner"); b.classList.remove("hidden");
   b.textContent = "1/5: Logging in with Email (Email stores Favourites, Postings & Orders)...";
-  await login("vintage@rewear.com"); await wait(2500);
-  b.textContent = "2/5: Sorting Clothes by Price/Timeline & Saving Favourites (♥)...";
+  $("emailIn").value = "vintage@rewear.com"; $("passIn").value = "123"; await login(); await wait(2500);
+  b.textContent = "2/5: Sorting Clothes by Price (SGD) & Timeline + Saving Favourites (♥)...";
   $("sortIn").value = "low"; render(); await wait(2000);
   if (items[0]) await toggleLove(items[0].id); await wait(2000);
-  b.textContent = "3/5: Seller Portal — Enforcing Mandatory Brand, Size, Color & Price...";
+  b.textContent = "3/5: Seller Portal — Enforcing Mandatory Brand, Size, Color & Price (SGD)...";
   tab("sell"); await wait(2000); await publish(); await wait(2500);
   b.textContent = "4/5: Clothsy AI Virtual Try-On & White Background Verification...";
   tab("shop"); await wait(1500); openTry(items[0].id); await wait(4000); closeM();
